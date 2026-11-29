@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens.
+ * shadcn components read these CSS variables, so changing a colour here
+ * re-themes every component at once.
+ */
+@theme inline {
+  /* Fonts are loaded in index.html (Google Fonts) */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Oswald', 'Arial Narrow', ui-sans-serif, sans-serif;
+  /* Logo wordmark only ("AniFind"), mixed case */
+  --font-logo: 'Sora', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * AniFind is dark-only, so a single palette lives on :root.
+ * Few colours: near-black background, white text, one cyan/teal accent
+ * (exposed as `primary`, so `bg-primary` / `text-primary` = accent).
+ */
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  --background: oklch(0.15 0.012 240);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.19 0.012 240);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.18 0.012 240);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.84 0.13 190);
+  --primary-foreground: oklch(0.18 0.03 220);
+  --secondary: oklch(0.26 0.01 240);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.26 0.01 240);
+  --muted-foreground: oklch(0.76 0.01 240);
+  --accent: oklch(1 0 0 / 8%);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.84 0.13 190);
+}
+
+/*
+ * Glassmorphism utilities.
+ * Defined once here so components use `glass` instead of repeating
+ * five classes everywhere. Work with Tailwind variants: `md:glass`, `hover:glass-strong`.
+ */
+@utility glass {
+  background-color: oklch(1 0 0 / 6%);
+  border: 1px solid oklch(1 0 0 / 12%);
+  box-shadow: 0 8px 32px oklch(0 0 0 / 25%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Stronger glass for things that sit on busy backgrounds (dialogs, mobile menu). */
+@utility glass-strong {
+  background-color: oklch(0.18 0.012 240 / 75%);
+  border: 1px solid oklch(1 0 0 / 14%);
+  box-shadow: 0 12px 40px oklch(0 0 0 / 40%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* Hero progress line: fills from left to right; its end triggers the next slide. */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans antialiased;
+  }
+  body {
+    @apply min-h-svh bg-background text-foreground;
+  }
+}
+
+/*
+ * Respect users who ask the OS for less motion: cut transitions and
+ * animations to (almost) nothing. Our JS (hero autoplay) checks the same setting.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
